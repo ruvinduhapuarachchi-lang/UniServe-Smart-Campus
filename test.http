@@ -1,0 +1,332 @@
+
+### Register first asset
+POST http://localhost:8080/api/assets
+### View all assets
+GET http://localhost:8080/api/assets
+Content-Type: application/json
+
+{
+  "assetTag": "DELL003",
+  "assetName": "Dell OptiPlex PC",
+  "categoryId": 1,
+  "serialNumber": "CN-8F29K21",
+  "location": "Hall A",
+  "department": "Engineering",
+  "purchaseDate": "2024-02-15",
+  "purchasePrice": 250000.00,
+  "currentCondition": "Good",
+  "status": "Assigned"
+}
+### Register retired asset
+POST http://localhost:8080/api/assets
+Content-Type: application/json
+
+{
+  "assetTag": "TEST-RET001",
+  "assetName": "Old Laboratory Computer",
+  "categoryId": 1,
+  "serialNumber": "TEST-9001",
+  "location": "Lab 01",
+  "department": "Science",
+  "purchaseDate": "2020-05-10",
+  "purchasePrice": 50000,
+  "currentCondition": "Poor",
+  "status": "Retired"
+}
+### Update asset
+PATCH http://localhost:8080/api/assets/3
+Content-Type: application/json
+
+{
+  "assetName": "Dell OptiPlex PC",
+  "assetTag": "DELL003",
+  "categoryId": 1,
+  "serialNumber": "CN-8F29K21",
+  "location": "IT Lab 02",
+  "department": "IT",
+  "purchaseDate": "2024-02-15",
+  "purchasePrice": 250000.00,
+  "currentCondition": "Excellent",
+  "status": "Assigned"
+}
+### Transfer asset
+POST http://localhost:8080/api/assets/3/transfer
+Content-Type: application/json
+
+{
+  "toDepartment": "Engineering",
+  "toLocation": "Hall B",
+  "reason": "Department relocation"
+}
+### Try transferring retired asset
+POST http://localhost:8080/api/assets/4/transfer
+Content-Type: application/json
+
+{
+  "toDepartment": "IT",
+  "toLocation": "IT Lab 03",
+  "reason": "Testing retired asset restriction"
+}
+
+### Test empty asset name
+POST http://localhost:8080/api/assets
+Content-Type: application/json
+
+{
+  "assetTag": "TEST-EMPTY002",
+  "assetName": "",
+  "categoryId": 1,
+  "serialNumber": "TEST-1002",
+  "location": "IT Lab",
+  "department": "IT",
+  "purchaseDate": "2026-01-10",
+  "purchasePrice": 50000,
+  "currentCondition": "Good",
+  "status": "Available"
+}
+
+### Test negative purchase price
+POST http://localhost:8080/api/assets
+Content-Type: application/json
+
+{
+  "assetTag": "TEST-PRICE001",
+  "assetName": "Test Computer",
+  "categoryId": 1,
+  "serialNumber": "TEST-2001",
+  "location": "IT Lab",
+  "department": "IT",
+  "purchaseDate": "2026-01-10",
+  "purchasePrice": -5000,
+  "currentCondition": "Good",
+  "status": "Available"
+}
+
+### TEST
+POST http://localhost:8080/api/assets
+Content-Type: application/json
+
+{
+  "assetTag": "TEST-CAT001",
+  "assetName": "Test Computer",
+  "categoryId": 999,
+  "serialNumber": "TEST-3001",
+  "location": "IT Lab",
+  "department": "IT",
+  "purchaseDate": "2026-01-10",
+  "purchasePrice": 50000,
+  "currentCondition": "Good",
+  "status": "Available"
+}
+
+###TEST
+POST http://localhost:8080/api/assets
+Content-Type: application/json
+
+{
+  "assetTag": "DELL001",
+  "assetName": "Dell OptiPlex PC",
+  "categoryId": 1,
+  "serialNumber": "CN-8F29K21",
+  "location": "Hall B",
+  "department": "Engineering",
+  "purchaseDate": "2024-02-15",
+  "purchasePrice": 250000,
+  "currentCondition": "Excellent",
+  "status": "Assigned"
+}
+
+###TEST
+PATCH http://localhost:8080/api/assets/3
+Content-Type: application/json
+
+{
+  "assetTag": "DELL003",
+  "assetName": "Dell OptiPlex PC",
+  "categoryId": 1,
+  "serialNumber": "CN-8F29K21",
+  "location": "Hall B",
+  "department": "Engineering",
+  "purchaseDate": "2024-02-15",
+  "purchasePrice": 250000,
+  "currentCondition": "Excellent",
+  "status": "Assigned"
+}
+###TEST
+PATCH http://localhost:8080/api/assets/3
+Content-Type: application/json
+
+{
+  "assetTag": "DELL003",
+  "assetName": "Dell OptiPlex PC",
+  "categoryId": 1,
+  "serialNumber": "CN-8F29K21",
+  "location": "Hall B",
+  "department": "Engineering",
+  "purchaseDate": "2024-02-15",
+  "purchasePrice": 250000,
+  "currentCondition": "Excellent",
+  "status": "Broken"
+}
+
+###TEST
+PATCH http://localhost:8080/api/assets/4
+Content-Type: application/json
+
+{
+  "assetTag": "TEST-RET001",
+  "assetName": "Old Laboratory Computer",
+  "categoryId": 1,
+  "serialNumber": "TEST-9001",
+  "location": "Lab 01",
+  "department": "Science",
+  "purchaseDate": "2020-05-10",
+  "purchasePrice": 50000,
+  "currentCondition": "Poor",
+  "status": "Assigned"
+}
+
+###TEST
+POST http://localhost:8080/api/assets/3/transfer
+Content-Type: application/json
+
+{
+  "toDepartment": "",
+  "toLocation": "Hall C",
+  "reason": "Department relocation"
+}
+
+###TEST
+POST http://localhost:8080/api/assets/3/transfer
+Content-Type: application/json
+
+{
+  "toDepartment": "Finance",
+  "toLocation": "",
+  "reason": "Department relocation"
+}
+
+###TEST
+POST http://localhost:8080/api/assets/3/transfer
+Content-Type: application/json
+
+{
+  "toDepartment": "Finance",
+  "toLocation": "Room 110",
+  "reason": "Office rearrangement"
+}
+
+###TEST
+POST http://localhost:8080/api/maintenance/3
+Content-Type: application/json
+
+{
+  "maintenanceDate": "2026-12-29",
+  "description": "Computer hardware inspection and cleaning",
+  "cost": 5000,
+  "maintenanceStatus": "Completed"
+}
+
+###TEST
+GET http://localhost:8080/api/maintenance
+
+###TEST
+GET http://localhost:8080/api/maintenance/3
+
+###TEST-Available assets
+GET http://localhost:8080/api/assets/status/Available
+
+###TEST-Assigned assets
+GET http://localhost:8080/api/assets/status/Assigned
+
+###TEST-Retired assets
+GET http://localhost:8080/api/assets/status/Retired
+
+###TEST-Undermaintainence assets
+GET http://localhost:8080/api/assets/status/Under%20Maintenance
+
+###TEST-IT Equipment
+GET http://localhost:8080/api/assets/category/1
+
+###TEST-Engineering Department
+GET http://localhost:8080/api/assets/department/Engineering
+
+###TEST-Summary
+GET http://localhost:8080/api/assets/reports/summary
+
+###TEST
+PATCH http://localhost:8080/api/maintenance/1/complete
+
+###TEST
+PATCH http://localhost:8080/api/assets/5
+Content-Type: application/json
+
+{
+  "assetTag": "MIC001",
+  "assetName": "Digital Microscope",
+  "categoryId": 3,
+  "location": "Lab 02",
+  "department": "Science",
+  "purchaseDate": "2021-08-12",
+  "purchasePrice": 175000,
+  "currentCondition": "Poor",
+  "status": "Assigned"
+}
+
+###TEST
+POST http://localhost:8080/api/assets/5/transfer
+Content-Type: application/json
+
+{
+  "toDepartment": "Engineering",
+  "toLocation": "Hall B",
+  "reason": "Department relocation"
+}
+
+###TEST
+POST http://localhost:8080/api/assets/3/transfer
+Content-Type: application/json
+
+{
+  "toDepartment": "Finance",
+  "toLocation": "Room 110",
+  "reason": "Final transfer test"
+}
+
+###TEST
+GET http://localhost:8080/api/maintenance
+
+###TEST
+PATCH http://localhost:8080/api/assets/3
+Content-Type: application/json
+
+{
+  "location": "Updated IT Room"
+}
+
+###TEST
+PATCH http://localhost:8080/api/assets/3
+Content-Type: application/json
+
+{
+  "location": "Updated IT Room 2"
+}
+
+###TEST
+GET http://localhost:8080/api/assets
+
+###TEST
+PATCH http://localhost:8080/api/assets/3
+Content-Type: application/json
+
+{
+  "assetName": ""
+}
+
+###TEST
+PATCH http://localhost:8080/api/assets/5
+Content-Type: application/json
+
+{
+  "status": "Available"
+}
