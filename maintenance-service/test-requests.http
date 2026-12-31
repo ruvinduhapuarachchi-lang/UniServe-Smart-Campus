@@ -1,0 +1,59 @@
+### 1. Issue ekak submit karanna (student)
+POST http://localhost:8080/api/maintenance
+Content-Type: application/json
+X-User-Id: U001
+X-User-Role: STUDENT
+
+{"category": "Electrical", "location": "Lecture Hall A1", "description": "Ceiling light is flickering"}
+
+> {% client.global.set("ref", response.body.requestRef); %}
+
+### 2. Officer technician kenekwa assign karanawa
+PATCH http://localhost:8080/api/maintenance/{{ref}}/assign
+Content-Type: application/json
+X-User-Id: U003
+X-User-Role: ADMIN_OFFICER
+
+{"technicianId": "U004"}
+
+### 3. IN PROGRESS
+PATCH http://localhost:8080/api/maintenance/{{ref}}/status
+Content-Type: application/json
+X-User-Id: U004
+X-User-Role: MAINTENANCE
+
+{"status": "IN PROGRESS", "note": "Started work"}
+
+### 4. COMPLETED
+PATCH http://localhost:8080/api/maintenance/{{ref}}/status
+Content-Type: application/json
+X-User-Id: U004
+X-User-Role: MAINTENANCE
+
+{"status": "COMPLETED", "note": "Fixed"}
+
+### 5. Okkoma requests balanna
+GET http://localhost:8080/api/maintenance
+X-User-Id: U003
+X-User-Role: ADMIN_OFFICER
+
+### 6. Image ekak ekka (project folder ekata test.jpg ekak danna)
+POST http://localhost:8080/api/maintenance
+Content-Type: multipart/form-data; boundary=XX
+X-User-Id: U001
+X-User-Role: STUDENT
+
+--XX
+Content-Disposition: form-data; name="category"
+
+Plumbing
+--XX
+Content-Disposition: form-data; name="description"
+
+Tap is leaking
+--XX
+Content-Disposition: form-data; name="image"; filename="test.jpg"
+Content-Type: image/jpeg
+
+< ./test.jpg
+--XX--
