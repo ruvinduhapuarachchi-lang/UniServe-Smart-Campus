@@ -1,3 +1,6 @@
-node_modules/
-.env
+target/
 .idea/
+*.iml
+
+# local passwords and keys
+src/main/resources/secret.properties
